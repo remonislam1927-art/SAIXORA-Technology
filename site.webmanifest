@@ -1,0 +1,22 @@
+{
+  "name": "SAIXORA Technology",
+  "short_name": "SAIXORA",
+  "description": "SAIXORA Technology — You Think, I Built. Parent company of the SAIXORA Shield ecosystem, custom software engineering, desktop, mobile, and AI platforms.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "assets/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
