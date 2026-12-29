@@ -1,0 +1,9 @@
+# Exclude raw source videos & local dev tooling
+*.webm
+*.mp4
+*.mov
+*.mkv
+*.ps1
+server.js
+.DS_Store
+Thumbs.db

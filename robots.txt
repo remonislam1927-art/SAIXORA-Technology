@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://remonislam1927-art.github.io/saixora-technology/sitemap.xml
+Sitemap: https://remonislam1927-art.github.io/SAIXORA-Technology/sitemap.xml

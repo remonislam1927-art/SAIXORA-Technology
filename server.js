@@ -4,12 +4,20 @@ const path = require("path");
 
 const PORT = process.env.PORT || 3000;
 const ROOT_DIR = __dirname;
-const ASSETS_DIR = path.join(ROOT_DIR, "assets");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".glb": "model/gltf-binary",
+  ".vrm": "model/gltf-binary",
+  ".gltf": "model/gltf+json",
+  ".fbx": "application/octet-stream",
+  ".mp3": "audio/mpeg",
+  ".wav": "audio/wav",
+  ".ogg": "audio/ogg",
+  ".wasm": "application/wasm",
   ".webp": "image/webp",
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -17,25 +25,10 @@ const MIME = {
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".json": "application/json; charset=utf-8",
-  ".webm": "video/webm",
-  ".mp4": "video/mp4"
+  ".webmanifest": "application/manifest+json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8"
 };
-
-function findFallbackLogo() {
-  try {
-    const entries = fs.readdirSync(ASSETS_DIR);
-    const files = entries.filter((name) => {
-      const full = path.join(ASSETS_DIR, name);
-      return fs.statSync(full).isFile();
-    });
-    const preferred =
-      files.find((f) => /\.(png|svg|ico)$/i.test(f)) ||
-      files.find((f) => /\.(webp|jpg|jpeg)$/i.test(f));
-    return preferred ? path.join(ASSETS_DIR, preferred) : null;
-  } catch {
-    return null;
-  }
-}
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split("?")[0]);
@@ -47,36 +40,42 @@ const server = http.createServer((req, res) => {
     return res.end("Forbidden");
   }
 
-  const isFrame = urlPath.startsWith("/assets/frames/");
+  fs.stat(filePath, (err, stats) => {
+    if (err || !stats.isFile()) {
+      res.writeHead(404, { "Content-Type": "text/plain" });
+      return res.end("404 Not Found: " + urlPath);
+    }
 
-  const serveFile = (targetPath) => {
-    fs.stat(targetPath, (err, stats) => {
-      if (err || !stats.isFile()) {
-        if (/\/assets\/(favicon|logo)\.(png|webp|jpg|svg)$/i.test(urlPath)) {
-          const fallback = findFallbackLogo();
-          if (fallback && fallback !== targetPath) {
-            return serveFile(fallback);
-          }
-        }
-        res.writeHead(404, { "Content-Type": "text/plain" });
-        return res.end("404 Not Found: " + urlPath);
-      }
+    const ext = path.extname(filePath).toLowerCase();
+    const contentType = MIME[ext] || "application/octet-stream";
 
-      const ext = path.extname(targetPath).toLowerCase();
-      res.writeHead(200, {
-        "Content-Type": MIME[ext] || "application/octet-stream",
-        "Content-Length": stats.size,
-        "Cache-Control": isFrame ? "public, max-age=31536000, immutable" : "no-cache"
+    // Support Range requests so .mp3 audio duration & replay work reliably in Chrome/Edge
+    const range = req.headers.range;
+    if (range) {
+      const parts = range.replace(/bytes=/, "").split("-");
+      const start = parseInt(parts[0], 10);
+      const end = parts[1] ? parseInt(parts[1], 10) : stats.size - 1;
+      const chunkSize = end - start + 1;
+      res.writeHead(206, {
+        "Content-Range": `bytes ${start}-${end}/${stats.size}`,
+        "Accept-Ranges": "bytes",
+        "Content-Length": chunkSize,
+        "Content-Type": contentType
       });
-      fs.createReadStream(targetPath).pipe(res);
-    });
-  };
+      return fs.createReadStream(filePath, { start, end }).pipe(res);
+    }
 
-  serveFile(filePath);
+    const isHeavy = urlPath.startsWith("/assets/models/") || urlPath.startsWith("/assets/screens/") || urlPath.startsWith("/assets/audio/");
+    res.writeHead(200, {
+      "Content-Type": contentType,
+      "Content-Length": stats.size,
+      "Accept-Ranges": "bytes",
+      "Cache-Control": isHeavy ? "public, max-age=86400" : "no-cache"
+    });
+    fs.createReadStream(filePath).pipe(res);
+  });
 });
 
 server.listen(PORT, () => {
-  console.log(`\n  SAIXORA Technology Server active at:`);
-  console.log(`  --> http://localhost:${PORT}\n`);
-  console.log(`  120FPS Frames : ${path.join(ASSETS_DIR, "frames")}\n`);
+  console.log(`\n  SAIXORA 7-Act 3D Server active at -> http://localhost:${PORT}\n`);
 });

@@ -1,7 +1,7 @@
 {
   "name": "SAIXORA Technology",
   "short_name": "SAIXORA",
-  "description": "SAIXORA Technology — You Think, I Built. Parent company of the SAIXORA Shield ecosystem, custom software engineering, desktop, mobile, and AI platforms.",
+  "description": "SAIXORA Technology - You Think, I Built. Parent company of the SAIXORA Shield ecosystem, custom software engineering, desktop, mobile, and AI platforms.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#000000",
