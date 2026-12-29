@@ -1535,9 +1535,9 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
 
     if (cutsceneMode === "fall") {
       fallElapsed += dt;
-      const JUMP_END = 0.65;
-      const DROP_END = 5.65;
-      const LAND_END = 6.50;
+      const JUMP_END = 0.90;
+      const DROP_END = 2.55;
+      const LAND_END = 3.70;
 
       if (fallElapsed < JUMP_END) {
         fallSubPhase = "jump";
