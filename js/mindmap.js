@@ -63,7 +63,7 @@
             id: "s-live",
             title: "Live Control & Alerts",
             details: [
-              "WebRTC Remote Live View with optional MP4 session recording.",
+              "Live Remote Live View with optional MP4 session recording.",
               "Push-to-Talk (PTT) live voice & Text-to-Speech classroom broadcasts.",
               "Instant tamper alerts the second unauthorized access is attempted."
             ]

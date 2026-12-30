@@ -9,7 +9,6 @@
   const CONTACT_PHONE = "+91-7001644186";
   const CONTACT_EMAIL = "saixoratechnology@gmail.com";
   const SHIELD_URL    = "https://remonislam1927-art.github.io/saixora-shield-downloads/";
-  const EDUPULSE_URL  = "https://saixora-edupulse.web.app/";
 
   const CONTACT_BLOCK = `
     <div class="sx-contact-box">
@@ -38,7 +37,7 @@
       keywords: ["shield", "product", "flagship", "kiosk", "ecosystem", "what", "overview", "monitor", "classroom", "governance"],
       weight: 1.2,
       answer: () =>
-        `<strong>SAIXORA Shield</strong> is our flagship SaaS platform for authorized institutional and family device management across <strong>Windows PCs and Android devices</strong> &mdash; with <strong>zero extra hardware</strong> required.` +
+        `<strong>SAIXORA Shield</strong> is our flagship software platform for authorized institutional and family device management across <strong>Windows PCs and Android devices</strong> &mdash; with <strong>zero extra hardware</strong> required.` +
         `<ul>` +
         `<li><strong>3 Connected Apps:</strong> <em>Device Shield</em> (locks PCs/smart boards/tablets), <em>Staff Shield</em> (teacher period unlock), and <em>Admin Shield</em> (principal/IT command hub).</li>` +
         `<li><strong>Core Controls:</strong> 1-tap remote lock/unlock, scheduled class timetables, real-time live screen view, screen recording, Push-to-Talk (PTT) &amp; TTS broadcasts, remote app blocking, Master PIN anti-uninstall, and instant tamper alerts.</li>` +
@@ -57,7 +56,7 @@
         `<ul>` +
         `<li><strong>Core Pillars:</strong> Smart &bull; Artificial Intelligence &bull; Optimization &bull; Research &bull; Automation.</li>` +
         `<li><strong>Our Vision:</strong> Solve real-world everyday problems across classrooms, homes, and workspaces while growing practical, affordable homegrown technology and opportunities across India.</li>` +
-        `<li><strong>What We Build:</strong> Flagship SaaS (<strong>SAIXORA Shield</strong>), education platforms (<strong>SAIXORA EduPulse</strong>), cross-platform desktop/mobile/PWA software, OEM integrations, and custom engineering.</li>` +
+        `<li><strong>What We Build:</strong> Flagship platform (<strong>SAIXORA Shield</strong>), cross-platform desktop, mobile, and web software, OEM integrations, and custom engineering.</li>` +
         `</ul>`
     },
     {
@@ -85,7 +84,7 @@
         `<ul>` +
         `<li><strong>Device Shield</strong> (Windows <code>v2.0.8</code> ~81.6 MiB &bull; Android <code>v2.0.12</code> ~24.2 MiB): Installed on the classroom PC, smart board, kiosk, or Android device to enforce startup lock, offline expiry, live streaming, and anti-uninstall protection.</li>` +
         `<li><strong>Staff Shield</strong> (Android <code>v2.0.7</code> ~23.8 MiB &bull; iOS coming soon): Used by teachers/staff to unlock assigned devices by class, subject, and period in one tap.</li>` +
-        `<li><strong>Admin Shield</strong> (Android <code>v2.0.11</code> ~26.0 MiB &bull; iOS coming soon): Master command hub for Principals/IT Admins/parents for remote lock, live screen view, H.264 recording, PTT/TTS, app blocking, Master PIN, alerts, and logs.</li>` +
+        `<li><strong>Admin Shield</strong> (Android <code>v2.0.11</code> ~26.0 MiB &bull; iOS coming soon): Master command hub for Principals/IT Admins/parents for remote lock, live screen view, video recording, PTT/TTS, app blocking, Master PIN, alerts, and logs.</li>` +
         `</ul>` +
         `Official downloads: <a href="${SHIELD_URL}" target="_blank" rel="noopener noreferrer">SAIXORA Shield Downloads &nearr;</a>`
     },
@@ -96,8 +95,7 @@
       weight: 1.3,
       answer: () =>
         `<strong>iOS Availability</strong><br/>` +
-        `iOS editions of <strong>Admin Shield</strong> and <strong>Staff Shield</strong> are currently <strong>coming soon</strong> (not yet released). Today, campus admins and staff use Android phones, while <strong>Device Shield</strong> runs on Windows PCs and Android devices/smart boards.<br/><br/>` +
-        `<em>Note:</em> Our education web app <strong>SAIXORA EduPulse</strong> already works on iOS Safari and macOS directly with no app store required (<a href="${EDUPULSE_URL}" target="_blank" rel="noopener noreferrer">saixora-edupulse.web.app &nearr;</a>).`
+        `iOS editions of <strong>Admin Shield</strong> and <strong>Staff Shield</strong> are currently <strong>coming soon</strong> (not yet released). Today, campus admins and staff use Android phones, while <strong>Device Shield</strong> runs on Windows PCs and Android devices/smart boards.`
     },
     {
       id: "spying_safety",
@@ -110,30 +108,14 @@
         `Organizations and parents must only deploy it on hardware they own or are authorized to manage, with transparent notice to users.`
     },
     {
-      id: "edupulse",
-      phrases: ["edupulse", "saixora edupulse", "attendance app", "student portfolio", "face attendance", "report card", "homework"],
-      keywords: ["edupulse", "attendance", "portfolio", "student", "teacher", "parent", "grades", "report", "pwa", "kiosk", "walk-in"],
-      weight: 1.25,
-      answer: () =>
-        `<strong>SAIXORA EduPulse (Education PWA)</strong><br/>` +
-        `A multi-tenant student portfolio and hybrid attendance Progressive Web App for schools, teachers, and parents.` +
-        `<ul>` +
-        `<li><strong>Isolated Campus Network:</strong> Unique School Code, Principal dashboard, and CSV/JSON backups.</li>` +
-        `<li><strong>Hybrid Attendance:</strong> Optional doorway face-attendance kiosk (stores only a 128-point math signature &mdash; no saved photos) or Manual Register mode.</li>` +
-        `<li><strong>Live Analytics:</strong> Teacher grade/homework/behavior logs, 0&ndash;100 student score charts, printable report cards, and private feedback to Principal.</li>` +
-        `<li><strong>Pricing &amp; Platforms:</strong> Core features are <strong>free for schools</strong> (optional monthly ad-free plans available). Installs directly from Chrome, Edge, or Safari on Android, iOS, Windows, and macOS.</li>` +
-        `</ul>` +
-        `Open directly: <a href="${EDUPULSE_URL}" target="_blank" rel="noopener noreferrer">saixora-edupulse.web.app &nearr;</a>`
-    },
-    {
       id: "live_view_recording",
       phrases: ["live screen", "watch screen", "screen recording", "record proof", "webrtc", "remote view"],
       keywords: ["live", "screen", "view", "watch", "record", "recording", "video", "h264", "mp4", "proof", "evidence", "stream"],
       weight: 1.15,
       answer: () =>
         `<strong>Real-Time Live Screen View &amp; Evidence Recording</strong><br/>` +
-        `From <strong>Admin Shield</strong>, authorized admins can inspect any active managed screen remotely via a low-latency live streaming path (performance depends on local device and network conditions) and capture on-demand <strong>H.264 video recordings</strong> as proof when needed.<br/><br/>` +
-        `Live frames are relayed transiently in server memory and are <strong>not permanently stored</strong> in the cloud unless an Admin explicitly saves a recording.`
+        `From <strong>Admin Shield</strong>, authorized admins can inspect any active managed screen remotely via a low-latency live streaming path (performance depends on local device and network conditions) and capture on-demand <strong>clear video recordings</strong> as proof when needed.<br/><br/>` +
+        `Live frames are streamed live in temporary memory and are <strong>not permanently stored</strong> in the cloud unless an Admin explicitly saves a recording.`
     },
     {
       id: "ptt_tts",
@@ -142,7 +124,7 @@
       weight: 1.2,
       answer: () =>
         `<strong>Push-to-Talk (PTT) &amp; Text-to-Speech (TTS) Broadcasts</strong><br/>` +
-        `Admins can hold to speak directly from <strong>Admin Shield</strong> or type a quick <strong>TTS announcement</strong> &mdash; audio plays straight through the connected classroom PC or smart-board speakers without walking room to room. Live PTT audio streams transiently in memory and is not permanently stored.`
+        `Admins can hold to speak directly from <strong>Admin Shield</strong> or type a quick <strong>TTS announcement</strong> &mdash; audio plays straight through the connected classroom PC or smart-board speakers without walking room to room. Live PTT audio streams live in temporary memory and is not permanently stored.`
     },
     {
       id: "offline_workflow",
@@ -179,9 +161,9 @@
       answer: () =>
         `<strong>Security, Privacy &amp; Verified Installers</strong>` +
         `<ul>` +
-        `<li><strong>Indian Cloud Residency:</strong> Configuration and session metadata are hosted in <strong>Mumbai, India (asia-south1)</strong> on Google Cloud &amp; Firebase with strict per-school <code>schoolCode</code> tenant isolation and HTTPS/TLS encryption.</li>` +
+        `<li><strong>Indian Cloud Residency:</strong> Configuration and session metadata are hosted in <strong>Mumbai, India</strong> on secure Indian cloud servers, with encrypted connections and a completely separate private data space for every school.</li>` +
         `<li><strong>Verified Windows Build:</strong> Windows Device Shield v2.0.8 tested <strong>0/67 clean on VirusTotal</strong>.</li>` +
-        `<li><strong>Android Direct APK Note:</strong> Because APKs are distributed directly from our official portal (<a href="${SHIELD_URL}" target="_blank" rel="noopener noreferrer">official downloads &nearr;</a>), Android or Play Protect may show a standard sideload notice for direct installs &mdash; always verify the official URL or contact us for guided USB/Quick Share setup.</li>` +
+        `<li><strong>Android Direct Install Note:</strong> Because Android apps are downloaded directly from our official portal (<a href="${SHIELD_URL}" target="_blank" rel="noopener noreferrer">official downloads &nearr;</a>), Android or Play Protect may show a standard direct-download notice &mdash; always verify the official URL or contact us for guided USB/Quick Share setup.</li>` +
         `</ul>`
     },
     {
@@ -229,7 +211,6 @@
     dowload: "download", apk: "download", link: "download",
     free: "trial", demo: "trial", trail: "trial",
     school: "school", classroom: "classroom", monitor: "screen",
-    attendance: "edupulse", portfolio: "edupulse", report: "edupulse",
     safe: "privacy", virus: "virustotal", malware: "virustotal",
     call: "contact", whatsapp: "contact", mail: "contact", help: "contact"
   };
@@ -277,12 +258,12 @@
 
   function getGreetingReply(lang) {
     if (lang === "hi") {
-      return `Namaste! Main <strong>SAIXORA Assistant</strong> hoon. Aap mujhse <strong>SAIXORA Technology</strong>, <strong>SAIXORA Shield</strong> (features, 7-day free trial, starting price \u20B91,583/mo), ya <strong>SAIXORA EduPulse</strong> ke baare mein kuch bhi pooch sakte hain.`;
+      return `Namaste! Main <strong>SAIXORA Assistant</strong> hoon. Aap mujhse <strong>SAIXORA Technology</strong> ya <strong>SAIXORA Shield</strong> (features, 7-day free trial, starting price \u20B91,583/mo) ke baare mein kuch bhi pooch sakte hain.`;
     }
     if (lang === "bn") {
-      return `Nomoshkar! Ami <strong>SAIXORA Assistant</strong>. Apni <strong>SAIXORA Technology</strong>, <strong>SAIXORA Shield</strong> (features, 7-day free trial, price), ba <strong>SAIXORA EduPulse</strong> niye jekono proshno korte paren.`;
+      return `Nomoshkar! Ami <strong>SAIXORA Assistant</strong>. Apni <strong>SAIXORA Technology</strong> ba <strong>SAIXORA Shield</strong> (features, 7-day free trial, price) niye jekono proshno korte paren.`;
     }
-    return `Hello! I'm the <strong>SAIXORA Assistant</strong>. Ask me anything about <strong>SAIXORA Technology</strong>, <strong>SAIXORA Shield</strong>, <strong>SAIXORA EduPulse</strong>, trials, or tap one of the quick options below.`;
+    return `Hello! I'm the <strong>SAIXORA Assistant</strong>. Ask me anything about <strong>SAIXORA Technology</strong>, <strong>SAIXORA Shield</strong>, trials, or tap one of the quick options below.`;
   }
 
   function getAdminFallback(lang, isEscalation = false) {
@@ -602,7 +583,7 @@
   function resetConversation() {
     messagesEl.innerHTML = "";
     addMessage(
-      `Hi! I'm your <strong>SAIXORA Assistant</strong>. Ask me about <strong>SAIXORA Shield</strong>, <strong>SAIXORA EduPulse</strong>, trials, or tap a quick question below.`,
+      `Hi! I'm your <strong>SAIXORA Assistant</strong>. Ask me about <strong>SAIXORA Shield</strong>, trials, or tap a quick question below.`,
       "bot"
     );
   }

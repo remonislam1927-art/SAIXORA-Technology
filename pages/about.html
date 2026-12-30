@@ -2,59 +2,107 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-
-  <!-- Google Search Console Verification -->
-  <meta name="google-site-verification" content="dCgmqFwBbktl2aes6iWgbXm01FT79DVO5vMPWeFJzAg" />
-
-  <!-- Primary SEO Meta Tags -->
-  <title>About Us — SAIXORA Technology | You Think, I Built</title>
-  <meta name="title" content="About Us — SAIXORA Technology | You Think, I Built" />
-  <meta name="description" content="Learn about SAIXORA Technology, our engineering philosophy, mission, and parent-company ecosystem delivering high-performance software." />
-  <meta name="keywords" content="About SAIXORA Technology, SAIXORA company mission, technology studio, SAIXORA Technology, SAIXORA, Technology, SAIXORA official website, SAIXORA Shield, You Think I Built, Md Remon Islam, Remon Islam developer, software engineering studio, device security software, kiosk security, smart device access control, Windows desktop apps, Android security apps, cloud software, AI automation, Indian tech startup, full-stack software company, SAIXORA Tech" />
-  <meta name="author" content="Md Remon Islam — SAIXORA Technology" />
-  <meta name="application-name" content="SAIXORA Technology" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About SAIXORA Technology | Software Engineering, 3D Web &amp; SaaS Company in India</title>
+  <meta name="description" content="Learn about SAIXORA Technology in Jangipur, West Bengal, India — our mission, public company fact sheet, technology stack, custom 3D website &amp; app engineering, and flagship cloud software platforms." />
+  <meta name="keywords" content="About SAIXORA Technology, software development company India, West Bengal software company, interactive 3D website company, custom app and software studio India" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="Md Remon Islam, SAIXORA Technology" />
   <link rel="canonical" href="https://remonislam1927-art.github.io/SAIXORA-Technology/pages/about.html" />
 
-  <!-- Google Search Result Logo & Cross-Device Favicons -->
-  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192x192.png" />
-  <link rel="shortcut icon" href="../favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
-  <link rel="manifest" href="../site.webmanifest" />
-
-  <!-- Open Graph / Social Sharing -->
+  <!-- Open Graph / Social Discovery -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SAIXORA Technology" />
+  <meta property="og:title" content="About SAIXORA Technology | Software Engineering, 3D Web &amp; SaaS Company in India" />
+  <meta property="og:description" content="Learn about SAIXORA Technology in Jangipur, West Bengal, India — our mission, public company fact sheet, technology stack, custom 3D website &amp; app engineering, and flagship cloud software platforms." />
   <meta property="og:url" content="https://remonislam1927-art.github.io/SAIXORA-Technology/pages/about.html" />
-  <meta property="og:title" content="About Us — SAIXORA Technology | You Think, I Built" />
-  <meta property="og:description" content="Learn about SAIXORA Technology, our engineering philosophy, mission, and parent-company ecosystem delivering high-performance software." />
-  <meta property="og:image" content="https://remonislam1927-art.github.io/SAIXORA-Technology/assets/og-banner.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="SAIXORA Technology Official Logo — You Think, I Built" />
+  <meta property="og:image" content="https://remonislam1927-art.github.io/SAIXORA-Technology/assets/favicon.png" />
 
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="About Us — SAIXORA Technology | You Think, I Built" />
-  <meta name="twitter:description" content="Learn about SAIXORA Technology, our engineering philosophy, mission, and parent-company ecosystem delivering high-performance software." />
-  <meta name="twitter:image" content="https://remonislam1927-art.github.io/SAIXORA-Technology/assets/og-banner.png" />
-
-  <!-- Ecosystem Cross-Property Identity Links -->
-  <link rel="me" href="https://remonislam1927-art.github.io/portfolio-website/" />
-  <link rel="me" href="https://remonislam1927-art.github.io/saixora-shield-downloads/" />
-  <link rel="me" href="https://www.youtube.com/@SAIXORATech" />
-  <link rel="me" href="https://www.instagram.com/saixoratechnology" />
-
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 
-</head>
-<body>
+  <!-- Immediate 3D Guide Preload & ES Module Import Map -->
+  <link rel="preload" href="../assets/models/character/girl.vrm" as="fetch" crossorigin="anonymous" />
+  <link rel="preload" href="../assets/models/character/girl_walk.fbx" as="fetch" crossorigin="anonymous" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.3/lib/three-vrm.module.min.js"
+    }
+  }
+  </script>
 
-  <header class="navbar">
+  <!-- Structured Data (JSON-LD) for Search Engines & AI Assistants -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://remonislam1927-art.github.io/SAIXORA-Technology/#organization",
+        "name": "SAIXORA Technology",
+        "slogan": "You Think, I Built.",
+        "url": "https://remonislam1927-art.github.io/SAIXORA-Technology/",
+        "logo": "https://remonislam1927-art.github.io/SAIXORA-Technology/assets/favicon.png",
+        "email": "saixoratechnology@gmail.com",
+        "telephone": "+91-7001644186",
+        "founder": { "@id": "https://remonislam1927-art.github.io/SAIXORA-Technology/pages/founder.html#founder" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jangipur",
+          "addressRegion": "West Bengal",
+          "addressCountry": "IN"
+        },
+        "areaServed": ["India", "Worldwide"],
+        "knowsAbout": [
+          "Custom Website Development",
+          "Interactive 3D & Modern Brand Websites",
+          "Smart Classroom Device Management Software",
+          "Cross-Platform Windows & Android Apps",
+          "Modern Web Applications",
+          "Reliable Cloud Business Software",
+          "AI Assistants & Business Automation"
+        ],
+        "sameAs": [
+          "https://www.youtube.com/@SAIXORATech",
+          "https://www.instagram.com/saixoratechnology",
+          "https://remonislam1927-art.github.io/saixora-shield-downloads/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What kind of company is SAIXORA Technology?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SAIXORA Technology is an Indian software engineering company based in Jangipur, West Bengal, specializing in institutional cloud software platforms (SAIXORA Shield), custom interactive 3D websites, cross-platform Windows/Android/PWA apps, and cloud automation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why choose SAIXORA Technology for building a custom website or software?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clients choose SAIXORA Technology for zero-bloat performance, distinctive interactive 3D website design, lean cloud architecture that controls recurring server costs, Indian cloud residency, and direct communication with the founding engineering team."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="subpage-body">
+  <canvas id="subpage-webgl-canvas" aria-hidden="true"></canvas>
+
+<header class="navbar">
     <a href="../index.html" class="nav-brand">
       <img src="../assets/favicon.png" alt="SAIXORA Technology Logo" class="nav-logo-img" />
       <span class="nav-logo-fallback">SX</span>
@@ -81,71 +129,149 @@
     </div>
   </header>
 
-  <main class="page-shell">
-    <section class="page-hero">
-      <div class="container">
-        <span class="kicker-label">ABOUT SAIXORA TECHNOLOGY</span>
-        <h1>You Think,<br /><span class="brand-gradient">I Built.</span></h1>
-        <p class="hero-subtitle">Engineering-first technology studio focused on speed, clarity, and real-world reliability.</p>
-        <p class="hero-desc">
-          SAIXORA Technology transforms complex ideas into sleek, resilient software across desktop, mobile, and cloud environments—without bloat or unnecessary friction.
-        </p>
+  <main class="sx-rich-main">
+    <section class="sx-page-hero">
+      <div class="sx-kicker">ABOUT SAIXORA TECHNOLOGY</div>
+      <h1>Architecting Fast, Zero-Bloat Software &amp; Interactive 3D Web Ecosystems</h1>
+      <p class="sx-hero-lead">
+        SAIXORA Technology is an independent Indian software engineering company headquartered in <strong>Jangipur, West Bengal</strong>. Guided by <strong>&ldquo;You Think, I Built.&rdquo;</strong>, we turn ambitious concepts into dependable cloud software platforms, custom interactive websites, and cross-platform applications.
+      </p>
+      <div class="sx-hero-actions">
+        <a href="products.html" class="btn-pill btn-solid-white">View Products &amp; Services</a>
+        <a href="founder.html" class="btn-pill btn-outline-matte">Read Founder&rsquo;s Story</a>
+        <a href="contact.html" class="btn-pill btn-outline-matte">Start a Project</a>
       </div>
     </section>
 
-    <section class="section-block">
-      <div class="container">
-        <div class="grid-2" style="margin-bottom:32px;">
-          <div class="feature-card">
-            <span class="tag">Our Mission</span>
-            <h3>Turn Concepts Into Dependable Reality</h3>
-            <p>
-              Great technology shouldn't demand top-tier hardware or bloated cloud bills to feel effortless. Our mission is to design focused software tools that solve concrete problems with clean interfaces and surgical engineering.
-            </p>
-          </div>
-          <div class="feature-card">
-            <span class="tag">Our Philosophy</span>
-            <h3>Lean Architecture, Maximum Control</h3>
-            <p>
-              Whether we are building enterprise device security or high-refresh-rate web experiences, we prioritize low memory consumption, predictable performance, and user-controlled data practices from line one.
-            </p>
-          </div>
-        </div>
+    <!-- GEO Entity Capsule & Official Fact Sheet -->
+    <section class="sx-rich-section">
+      <div class="sx-geo-capsule">
+        <h2>What Is SAIXORA Technology?</h2>
+        <p>
+          <strong>SAIXORA Technology</strong> is a parent software company founded by <strong>Md Remon Islam</strong> in <strong>Jangipur, West Bengal, India</strong>. Its core pillars are <strong>Smart, Artificial Intelligence, Optimization, Research, and Automation</strong>. SAIXORA builds flagship institutional software (<strong>SAIXORA Shield</strong>) as well as custom interactive 3D websites, desktop/mobile apps, and cloud software systems for clients across India and worldwide.
+        </p>
+      </div>
 
-        <div class="section-header" style="margin-top:48px;">
-          <span class="kicker-label">CORE PILLARS</span>
-          <h2>How We Build at SAIXORA</h2>
-        </div>
+      <div class="sx-section-subhead">
+        <h3>Public Company Fact Sheet &amp; Verified Links</h3>
+      </div>
+      <div class="sx-table-wrap">
+        <table class="sx-data-table">
+          <tbody>
+            <tr><th>Brand / Parent Company</th><td><strong>SAIXORA Technology</strong></td></tr>
+            <tr><th>Official Motto</th><td>&ldquo;You Think, I Built.&rdquo;</td></tr>
+            <tr><th>Core Focus Pillars</th><td>Smart &bull; Artificial Intelligence &bull; Optimization &bull; Research &bull; Automation</td></tr>
+            <tr><th>Founder</th><td><strong>Md Remon Islam</strong> (Software Developer &amp; Founder, coding since Class 6)</td></tr>
+            <tr><th>Headquarters / Base</th><td>Jangipur, West Bengal, India (Serving India &amp; Global Remote Clients)</td></tr>
+            <tr><th>Flagship Software Product</th><td><strong>SAIXORA Shield</strong> (<a href="https://remonislam1927-art.github.io/saixora-shield-downloads/" target="_blank" rel="noopener noreferrer">Official Product &amp; Downloads Portal &nearr;</a>)</td></tr>
+            <tr><th>Custom Engineering Services</th><td>Interactive 3D & Modern Brand Websites, Business Websites, Web Apps, Android &amp; Windows Apps, Cloud Software, AI Assistants, Smart Board / PC OEM Pre-Install</td></tr>
+            <tr><th>Primary Cloud Infrastructure</th><td>Secure Indian Cloud Servers &mdash; <strong>Mumbai, India</strong></td></tr>
+            <tr><th>Direct Sales, Trials &amp; OEM Contact</th><td>Phone / WhatsApp: <a href="tel:+917001644186">+91-7001644186</a> &bull; Email: <a href="mailto:saixoratechnology@gmail.com">saixoratechnology@gmail.com</a></td></tr>
+            <tr><th>Official Social Channels</th><td>YouTube: <a href="https://www.youtube.com/@SAIXORATech" target="_blank" rel="noopener noreferrer">@SAIXORATech</a> &bull; Instagram: <a href="https://www.instagram.com/saixoratechnology" target="_blank" rel="noopener noreferrer">@saixoratechnology</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-        <div class="grid-3">
-          <div class="feature-card">
-            <span class="tag">01 // Performance</span>
-            <h3>Resource-Conscious Engineering</h3>
-            <p>Every platform is tuned to stay responsive on everyday machines and mobile devices, avoiding wasteful background loops and heavy dependencies.</p>
-          </div>
-          <div class="feature-card">
-            <span class="tag">02 // Security</span>
-            <h3>Protection by Design</h3>
-            <p>Access control, strict privilege boundaries, and transparent telemetry are embedded into our architecture—never bolted on as an afterthought.</p>
-          </div>
-          <div class="feature-card">
-            <span class="tag">03 // Craft</span>
-            <h3>Full-Stack Ownership</h3>
-            <p>From interactive front-end motion and packaged desktop executables to mobile apps and cloud backends, every layer works as one unified system.</p>
-          </div>
+    <!-- Technology Stack Matrix -->
+    <section class="sx-rich-section">
+      <div class="sx-section-head">
+        <span class="sx-kicker">TECHNICAL CAPABILITIES</span>
+        <h2>Our Production Technology Stack</h2>
+        <p>We select proven, modern technologies engineered for long-term maintainability, fast loading speeds, and controlled infrastructure costs.</p>
+      </div>
+      <div class="sx-card-grid-4">
+        <div class="feature-card">
+          <span class="tag">Web &amp; 3D Graphics</span>
+          <h3>Websites &amp; 3D Visuals</h3>
+          <p>Three.js, VRM 3D avatars, WebGL shaders, responsive HTML5/CSS3, vanilla ES Modules, React, Modern Web Applications, and SEO/GEO Schema architecture.</p>
         </div>
+        <div class="feature-card">
+          <span class="tag">Native &amp; Cross-Platform</span>
+          <h3>Mobile &amp; Desktop</h3>
+          <p>Dedicated Windows PC installers, smooth Android apps for schools and teams, mobile-friendly web apps, and managed classroom device setup.</p>
+        </div>
+        <div class="feature-card">
+          <span class="tag">Cloud &amp; APIs</span>
+          <h3>Backend Infrastructure</h3>
+          <p>Fast cloud services hosted in Mumbai, India, secure account logins, real-time live viewing and voice streaming, and dependable offline-ready performance.</p>
+        </div>
+        <div class="feature-card">
+          <span class="tag">Security &amp; Trust</span>
+          <h3>Hardening &amp; Governance</h3>
+          <p>Encrypted connections, safely protected passwords, separate private data spaces for every client or school, and VirusTotal-verified clean desktop installers.</p>
+        </div>
+      </div>
+    </section>
 
-        <div style="text-align:center;margin-top:52px;">
-          <div class="cta-group">
-            <a href="founder.html" class="btn-pill btn-blue">Meet the Founder &rarr;</a>
-            <a href="products.html" class="btn-pill btn-outline-blue">Explore Products</a>
-          </div>
+    <!-- Industries Served -->
+    <section class="sx-rich-section">
+      <div class="sx-section-head">
+        <span class="sx-kicker">WHO WE SERVE</span>
+        <h2>Industries &amp; Organizations Powered by SAIXORA</h2>
+      </div>
+      <div class="sx-card-grid-3">
+        <div class="feature-card">
+          <span class="tag">Education</span>
+          <h3>Schools, Colleges &amp; Coaching Institutes</h3>
+          <p>Smart classroom governance with SAIXORA Shield and custom institutional web portals.</p>
         </div>
+        <div class="feature-card">
+          <span class="tag">Startups &amp; SMBs</span>
+          <h3>Businesses Needing Standout Websites &amp; Apps</h3>
+          <p>Custom interactive 3D websites, client-facing AI chat assistants, digital clinic/chamber software, inventory/billing tools, and automated workflows.</p>
+        </div>
+        <div class="feature-card">
+          <span class="tag">Hardware &amp; OEM</span>
+          <h3>Smart Board &amp; PC Manufacturers</h3>
+          <p>OEM pre-installation licensing of Device Shield for interactive flat panels, computer lab bundles, and commercial training kiosks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Governance & Policies -->
+    <section class="sx-rich-section">
+      <div class="sx-cta-strip">
+        <div>
+          <h3>Transparent Governance &amp; Public Policies</h3>
+          <p>Every institutional deployment and client build is backed by clear public documentation covering privacy, authorized usage, and terms.</p>
+        </div>
+        <div class="sx-cta-btns">
+          <a href="privacy.html" class="btn-pill btn-outline-matte">Privacy Policy</a>
+          <a href="policies.html" class="btn-pill btn-outline-matte">Company Policies</a>
+          <a href="terms.html" class="btn-pill btn-outline-matte">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Services FAQ -->
+    <section id="about-faq" class="sx-rich-section">
+      <div class="sx-section-head">
+        <span class="sx-kicker">FREQUENTLY ASKED QUESTIONS</span>
+        <h2>Questions About Working With SAIXORA Technology</h2>
+      </div>
+      <div class="sx-faq-list">
+        <details class="sx-faq-item" open>
+          <summary>Why should I choose SAIXORA Technology to build my company&rsquo;s website or software?</summary>
+          <div class="sx-faq-body">Unlike agencies that resell slow templates, SAIXORA Technology engineers custom, zero-bloat web and software systems from scratch&mdash;including interactive 3D web experiences, built-in AI client assistants, optimized cloud backends, and mobile-first responsive layouts&mdash;with direct access to the founder and engineering team.</div>
+        </details>
+        <details class="sx-faq-item">
+          <summary>What types of websites can SAIXORA Technology create?</summary>
+          <div class="sx-faq-body">We build interactive 3D brand websites (interactive 3D), product showcase websites, school &amp; college portals, medical chamber / clinic web applications, modern web applications, and custom client dashboards with clear search-engine visibility.</div>
+        </details>
+        <details class="sx-faq-item">
+          <summary>How does SAIXORA keep recurring cloud and hosting costs affordable for clients?</summary>
+          <div class="sx-faq-body">We design every app and website to run lightly without wasteful server usage, pairing fast hosting with Indian cloud infrastructure in Mumbai so businesses avoid bloated monthly bills.</div>
+        </details>
+        <details class="sx-faq-item">
+          <summary>How do I request a custom software quote or OEM partnership?</summary>
+          <div class="sx-faq-body">Email <strong>saixoratechnology@gmail.com</strong> or call/WhatsApp <strong>+91-7001644186</strong> with a brief overview of your project, platform targets (Web, Android, Windows), and timeline.</div>
+        </details>
       </div>
     </section>
   </main>
 
-    <footer class="site-footer">
+<footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-col">
         <a href="../index.html" class="nav-brand">
@@ -194,6 +320,8 @@
     </div>
   </footer>
 
+  <script type="module" src="../js/menu-fx.js"></script>
+  <script type="module" src="../js/subpage-3d.js"></script>
   <script src="../js/site.js"></script>
   <script src="../js/assistant.js"></script>
 </body>

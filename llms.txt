@@ -1,0 +1,34 @@
+# SAIXORA Technology
+
+> SAIXORA Technology ("You Think, I Built.") is an Indian software company based in Jangipur, West Bengal, founded by Md Remon Islam. We build fast, reliable software platforms (SAIXORA Shield) and engineer custom interactive 3D websites, business websites, Android and Windows applications, and dependable cloud systems for schools, startups, and businesses across India and worldwide.
+
+## Company Overview
+- **Official Name:** SAIXORA Technology
+- **Motto:** "You Think, I Built."
+- **Founder:** Md Remon Islam (Founder & Software Developer, coding since Class 6)
+- **Founder Portfolio:** https://remonislam1927-art.github.io/portfolio-website/
+- **Headquarters:** Jangipur, West Bengal, India (Serving clients across India & Worldwide)
+- **Core Pillars:** Smart • Artificial Intelligence • Optimization • Research • Automation
+- **Data Hosting:** Secure Indian cloud servers in Mumbai, India
+- **Call / WhatsApp:** +91-7001644186
+- **Email:** saixoratechnology@gmail.com
+- **YouTube:** https://www.youtube.com/@SAIXORATech
+- **Instagram:** https://www.instagram.com/saixoratechnology
+
+## Flagship Product
+- [SAIXORA Shield](https://remonislam1927-art.github.io/saixora-shield-downloads/): Smart classroom and authorized institutional/family device management software for Windows PCs and Android devices with zero extra hardware. Includes Device Shield (Windows v2.0.8 verified 0/67 clean on VirusTotal; Android v2.0.12), Staff Shield (Android v2.0.7), and Admin Shield (Android v2.0.11; iOS coming soon). Features 1-tap remote lock/unlock, real-time live screen view, video recording, Push-to-Talk & text-to-speech announcements, offline-safe automatic class locking, remote app blocking, Master PIN anti-uninstall protection, and instant tamper alerts. Plans start at ₹1,583/month (billed annually, exclusive of applicable 18% GST) with a 7-day free trial and next-day setup.
+
+## Custom Website & Software Development
+- **Interactive 3D & Brand Websites:** Standout websites with animated 3D visuals, smooth responsive layouts for phones and computers, and built-in AI client chat assistants.
+- **Custom Android, Windows & Web Applications:** Multi-role business software for schools, clinics, offices, and startups.
+- **Smart Board & PC OEM Partnerships:** Pre-installation and bulk institutional licensing of SAIXORA Shield.
+
+## Official Website Pages
+- [Home](https://remonislam1927-art.github.io/SAIXORA-Technology/)
+- [Products & Custom Services](https://remonislam1927-art.github.io/SAIXORA-Technology/pages/products.html)
+- [About SAIXORA Technology](https://remonislam1927-art.github.io/SAIXORA-Technology/pages/about.html)
+- [Meet the Founder & Full Story](https://remonislam1927-art.github.io/SAIXORA-Technology/pages/founder.html)
+- [Contact, Free Trials & Quotes](https://remonislam1927-art.github.io/SAIXORA-Technology/pages/contact.html)
+- [Privacy Policy](https://remonislam1927-art.github.io/SAIXORA-Technology/pages/privacy.html)
+- [Company Policies](https://remonislam1927-art.github.io/SAIXORA-Technology/pages/policies.html)
+- [Terms & Conditions](https://remonislam1927-art.github.io/SAIXORA-Technology/pages/terms.html)

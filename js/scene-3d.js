@@ -57,6 +57,7 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
 
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let isMobile = window.innerWidth <= 860;
+  let isPortrait = window.innerHeight > window.innerWidth && window.innerWidth <= 900;
 
   // =========================================================================
   // 0. BACKGROUND MUSIC CONTROLLER (Pauses Completely During Intro Voiceover)
@@ -155,7 +156,7 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
   if (!REDUCED_MOTION) {
     import("lenis")
       .then(({ default: Lenis }) => {
-        lenis = new Lenis({
+        lenis = window.__SAIXORA_LENIS__ = new Lenis({
           duration: 1.15,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
@@ -534,23 +535,27 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
     c.height = 1040;
     const ctx = c.getContext("2d");
 
-    const bg = ctx.createLinearGradient(0, 0, 1600, 1040);
-    bg.addColorStop(0, "#091833");
-    bg.addColorStop(1, "#040812");
-    ctx.fillStyle = bg;
+    // Solid matte obsidian base (keeps card surface clean)
+    ctx.fillStyle = "#0d0e12";
     ctx.fillRect(0, 0, 1600, 1040);
 
-    // Subtle glowing outer border
-    ctx.strokeStyle = "#38d4ff";
-    ctx.lineWidth = 6;
+    // Subtle crisp hairline frame
+    ctx.strokeStyle = "#282c38";
+    ctx.lineWidth = 4;
     ctx.strokeRect(22, 22, 1556, 996);
 
-    // Top kicker & bold title
-    ctx.fillStyle = "#5ae0ff";
-    ctx.font = "700 30px monospace";
-    ctx.fillText("SAIXORA TECHNOLOGY  //  OUR VISION", 66, 92);
+    // Cyan kicker
+    ctx.fillStyle = "#38d4ff";
+    ctx.font = "700 28px Inter, 'Segoe UI', sans-serif";
+    ctx.fillText("SAIXORA TECHNOLOGY  \u2022  OUR VISION", 66, 92);
 
-    ctx.fillStyle = "#ffffff";
+    // Signature Blue -> Purple -> White -> Cyan gradient title
+    const titleGrad = ctx.createLinearGradient(66, 0, 920, 0);
+    titleGrad.addColorStop(0.00, "#5a87ff");
+    titleGrad.addColorStop(0.35, "#c3a6ff");
+    titleGrad.addColorStop(0.60, "#f4f7ff");
+    titleGrad.addColorStop(1.00, "#38d4ff");
+    ctx.fillStyle = titleGrad;
     ctx.font = "800 72px Inter, 'Segoe UI', sans-serif";
     ctx.fillText("YOU THINK, I BUILT.", 66, 178);
 
@@ -563,29 +568,31 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
 
     points.forEach(([head, body], i) => {
       const y = 224 + i * 192;
-      // Card background
-      ctx.fillStyle = "rgba(18, 36, 68, 0.88)";
-      ctx.strokeStyle = "rgba(56, 212, 255, 0.42)";
+      ctx.fillStyle = "#161820";
+      ctx.strokeStyle = "#2a2e3b";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.roundRect(64, y, 1472, 168, 22);
+      ctx.roundRect(64, y, 1472, 168, 20);
       ctx.fill();
       ctx.stroke();
 
-      // Left cyan accent strip
-      ctx.fillStyle = "#38d4ff";
+      // Cyan-to-purple pill accent bar
+      const barGrad = ctx.createLinearGradient(0, y + 36, 0, y + 132);
+      barGrad.addColorStop(0, "#38d4ff");
+      barGrad.addColorStop(1, "#c3a6ff");
+      ctx.fillStyle = barGrad;
       ctx.beginPath();
-      ctx.roundRect(64, y, 10, 168, [22, 0, 0, 22]);
+      ctx.roundRect(86, y + 36, 6, 96, 3);
       ctx.fill();
 
-      // Crisp header & body text
-      ctx.fillStyle = "#c8b2ff";
-      ctx.font = "700 33px monospace";
-      ctx.fillText(head, 104, y + 60);
+      // Purple/lavender card heading + bright crisp white body
+      ctx.fillStyle = "#c3a6ff";
+      ctx.font = "700 31px Inter, 'Segoe UI', sans-serif";
+      ctx.fillText(head, 118, y + 62);
 
-      ctx.fillStyle = "#f4f8ff";
-      ctx.font = "600 36px Inter, 'Segoe UI', sans-serif";
-      ctx.fillText(body, 104, y + 124);
+      ctx.fillStyle = "#f5f7fb";
+      ctx.font = "600 35px Inter, 'Segoe UI', sans-serif";
+      ctx.fillText(body, 118, y + 124);
     });
 
     const tex = new THREE.CanvasTexture(c);
@@ -772,6 +779,27 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
   }
   rebuildTiltedGallery();
 
+  const CARD_CUSTOM_SRCS = Array.isArray(ASSETS.cardScreens)
+    ? ASSETS.cardScreens
+    : [
+        "assets/screens/screen_1.1.jpeg",
+        "assets/screens/screen_1.2.jpeg",
+        "assets/screens/screen_1.3.jpeg",
+        "assets/screens/screen_1.4.jpeg"
+      ];
+  const cardCustomLoaded = [false, false, false, false];
+
+  CARD_CUSTOM_SRCS.forEach((src, idx) => {
+    if (!src || idx >= stepCards.length) return;
+    const probe = new Image();
+    probe.onload = () => {
+      cardCustomLoaded[idx] = true;
+      const pImg = stepCards[idx].querySelector(".app-mini-preview img");
+      if (pImg) pImg.src = src;
+    };
+    probe.src = src;
+  });
+
   SCREEN_SPECS.forEach((spec, idx) => {
     if (!spec.file) return;
     const img = new Image();
@@ -784,7 +812,8 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
         phoneScreenMat.map = built.tex;
         phoneScreenMat.needsUpdate = true;
       }
-      if (idx < stepCards.length) {
+      // Keep custom Act 4 card previews (screen_1.1 - screen_1.4) untouched once loaded
+      if (idx < stepCards.length && !cardCustomLoaded[idx]) {
         const pImg = stepCards[idx].querySelector(".app-mini-preview img");
         if (pImg) pImg.src = spec.file;
       }
@@ -999,17 +1028,60 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
     if (loaderStatus) loaderStatus.textContent = "Welcome to SAIXORA";
     setTimeout(() => { if (preloader) preloader.classList.add("hidden"); }, 220);
   }
-  const failsafeTimer = setTimeout(hidePreloader, 7500);
+  const failsafeTimer = setTimeout(hidePreloader, 3500);
+
+  // Browser Cache API -> instant girl.vrm & animation loading on revisit/page-switch
+  const CACHE_3D_NAME = "saixora-3d-v1";
+  async function resolveCached3dUrl(relUrl) {
+    try {
+      if ("caches" in window) {
+        const absUrl = new URL(relUrl, window.location.href).href;
+        const cache = await caches.open(CACHE_3D_NAME);
+        let resp = await cache.match(absUrl);
+        if (!resp) {
+          resp = await fetch(absUrl, { cache: "force-cache" });
+          if (resp && resp.ok) await cache.put(absUrl, resp.clone());
+        }
+        if (resp && resp.ok) {
+          const blob = await resp.blob();
+          return { url: URL.createObjectURL(blob), revoke: true };
+        }
+      }
+    } catch {}
+    return { url: relUrl, revoke: false };
+  }
+
+  function loadCachedGLTF(relUrl, onLoad, onProgress, onError) {
+    resolveCached3dUrl(relUrl).then(({ url, revoke }) => {
+      gltfLoader.load(
+        url,
+        (gltf) => { if (revoke) URL.revokeObjectURL(url); if (onLoad) onLoad(gltf); },
+        onProgress,
+        (err) => { if (revoke) URL.revokeObjectURL(url); if (onError) onError(err); }
+      );
+    });
+  }
+
+  function loadCachedFBX(relUrl, onLoad, onProgress, onError) {
+    resolveCached3dUrl(relUrl).then(({ url, revoke }) => {
+      fbxLoader.load(
+        url,
+        (fbx) => { if (revoke) URL.revokeObjectURL(url); if (onLoad) onLoad(fbx); },
+        onProgress,
+        (err) => { if (revoke) URL.revokeObjectURL(url); if (onError) onError(err); }
+      );
+    });
+  }
 
   const ANIM_LIST = [
+    { key: "sitting",  file: "assets/models/character/girl_sitting.fbx" },
     { key: "idle",     file: "assets/models/character/girl_idle.fbx" },
-    { key: "walk",     file: "assets/models/character/girl_walk.fbx" },
     { key: "stand_up", file: "assets/models/character/girl_stand_up.fbx" },
+    { key: "walk",     file: "assets/models/character/girl_walk.fbx" },
     { key: "present",  file: "assets/models/character/girl_present.fbx" },
-    { key: "thanking", file: "assets/models/character/girl_thanking.fbx" },
     { key: "jump",     file: "assets/models/character/girl_jump.fbx" },
     { key: "landing",  file: "assets/models/character/girl_landing.fbx" },
-    { key: "sitting",  file: "assets/models/character/girl_sitting.fbx" }
+    { key: "thanking", file: "assets/models/character/girl_thanking.fbx" }
   ];
   if (ASSETS.anims?.hasFalling) {
     ANIM_LIST.splice(6, 0, { key: "falling", file: "assets/models/character/girl_falling.fbx" });
@@ -1071,7 +1143,7 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
       }
     );
   } else {
-  gltfLoader.load(
+  loadCachedGLTF(
     "assets/models/character/girl.vrm",
     (gltf) => {
       const vrm = gltf.userData.vrm;
@@ -1087,14 +1159,22 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
       box.getSize(sz);
       vrm.scene.scale.setScalar(1.66 / (sz.y || 1.6));
 
+      // Relax arms immediately so zero T-pose flash shows while sitting.fbx lands
+      const lArm = vrm.humanoid?.getNormalizedBoneNode("leftUpperArm");
+      const rArm = vrm.humanoid?.getNormalizedBoneNode("rightUpperArm");
+      if (lArm) lArm.rotation.z = 1.15;
+      if (rArm) rArm.rotation.z = -1.15;
+
       activeVrm = vrm;
       charPivot.add(vrm.scene);
+      clearTimeout(failsafeTimer);
+      hidePreloader();
       mixer = new THREE.AnimationMixer(vrm.scene);
       if (vrm.expressionManager) vrm.expressionManager.setValue("happy", 0.16);
 
       let loaded = 0;
       ANIM_LIST.forEach((cfg) => {
-        fbxLoader.load(
+        loadCachedFBX(
           cfg.file,
           (fbx) => {
             const clip = buildRetargetedClip(fbx, vrm, cfg.key);
@@ -1467,6 +1547,7 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
 
   window.addEventListener("resize", () => {
     isMobile = window.innerWidth <= 860;
+    isPortrait = window.innerHeight > window.innerWidth && window.innerWidth <= 900;
     camera.fov = isMobile ? BASE_FOV_MOBILE : BASE_FOV_DESKTOP;
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -1705,16 +1786,18 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
     const wTitle = (cutsceneMode === "fall" || chatPerchActive) ? 0 : (cutsceneMode === "intro" ? 1 : band(p, -0.1, 0.0, 0.09, 0.17));
     titleGroup.visible = wTitle > 0.01;
     heroLogoGroup.visible = wTitle > 0.01;
-    const tScale = (isMobile ? 0.58 : 0.96) * (0.65 + 0.35 * wTitle);
+    const viewAspect = window.innerWidth / Math.max(1, window.innerHeight);
+    const portraitBaseTitle = Math.min(0.56, Math.max(0.42, viewAspect * 1.12));
+    const tScale = (isPortrait ? portraitBaseTitle : (isMobile ? 0.58 : 0.96)) * (0.65 + 0.35 * wTitle);
 
     if (titleGroup.visible) {
       titleGroup.scale.setScalar(tScale);
-      titleGroup.position.set(pointer.x * 0.12, 0.02 - (1 - wTitle) * 1.4, -0.12);
+      titleGroup.position.set(pointer.x * 0.12, (isPortrait ? 0.42 : 0.02) - (1 - wTitle) * 1.4, -0.12);
       titleGroup.rotation.y = pointer.x * 0.09;
       titleGroup.rotation.x = -pointer.y * 0.04;
 
-      heroLogoGroup.scale.setScalar((isMobile ? 0.68 : 0.95) * wTitle);
-      heroLogoGroup.position.set(pointer.x * 0.06, 0.72 + Math.sin(elapsed * 1.1) * 0.08, -1.7);
+      heroLogoGroup.scale.setScalar((isPortrait ? 0.60 : (isMobile ? 0.68 : 0.95)) * wTitle);
+      heroLogoGroup.position.set(pointer.x * 0.06, (isPortrait ? 1.05 : 0.72) + Math.sin(elapsed * 1.1) * 0.08, -1.7);
       heroLogoMat.opacity = 0.82 * wTitle;
     }
 
@@ -1731,35 +1814,43 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
       }
     }
 
-    const heroCharScale = isMobile ? 0.74 : 0.94;
+    const heroCharScale = isPortrait ? 0.64 : (isMobile ? 0.74 : 0.94);
     const seatX = titleGroup.position.x + seatMetrics.x * tScale;
     const seatY = titleGroup.position.y + seatMetrics.topY * tScale - seatedHipOffsetUnit * heroCharScale;
     const seatZ = titleGroup.position.z + seatMetrics.z * tScale;
 
     // --- CAMERA UPDATE (Updated BEFORE chat-perch screen-to-world projection) ---
-    let targetCamX = pointer.x * 0.28 + camShakeX;
-    let targetCamY = THREE.MathUtils.lerp(isMobile ? 0.78 : 0.8, 0.18, Math.min(1, p * 2.4)) + pointer.y * 0.16 + camShakeY;
-    let targetCamZ = isMobile ? 9.0 : 7.15;
-    let lookX = 0, lookY = THREE.MathUtils.lerp(0.24, -0.1, Math.min(1, p * 2.0));
+    const portraitCamZ = Math.min(10.4, Math.max(8.8, 4.35 / Math.max(0.40, viewAspect)));
+    const stageFloorY  = isPortrait ? 0.56 : -1.05;
+
+    let targetCamX = (isPortrait ? pointer.x * 0.1 : pointer.x * 0.28) + camShakeX;
+    let targetCamY = isPortrait
+      ? THREE.MathUtils.lerp(0.62, 0.42, Math.min(1, p * 2.2)) + camShakeY
+      : THREE.MathUtils.lerp(isMobile ? 0.78 : 0.8, 0.18, Math.min(1, p * 2.4)) + pointer.y * 0.16 + camShakeY;
+    let targetCamZ = isPortrait ? portraitCamZ : (isMobile ? 9.0 : 7.15);
+    let lookX = 0;
+    let lookY = isPortrait
+      ? THREE.MathUtils.lerp(0.26, 0.20, Math.min(1, p * 2.0))
+      : THREE.MathUtils.lerp(0.24, -0.1, Math.min(1, p * 2.0));
 
     if (chatPerchActive) {
       targetCamX = 0;
       targetCamY = 0;
-      targetCamZ = isMobile ? 9.0 : 7.15;
+      targetCamZ = isPortrait ? portraitCamZ : (isMobile ? 9.0 : 7.15);
       lookX = 0;
       lookY = 0;
     } else if (cutsceneMode === "intro") {
-      targetCamX = seatX * 0.55 + pointer.x * 0.14;
-      targetCamY = seatY + 1.05;
-      targetCamZ = isMobile ? 5.1 : 4.25;
-      lookX = seatX * 0.85;
-      lookY = seatY + 0.92;
+      targetCamX = seatX * 0.55 + pointer.x * 0.12;
+      targetCamY = seatY + (isPortrait ? 0.90 : 1.05);
+      targetCamZ = isPortrait ? 5.65 : (isMobile ? 5.1 : 4.25);
+      lookX = seatX * 0.82;
+      lookY = seatY + (isPortrait ? 0.74 : 0.92);
     } else if (cutsceneMode === "fall") {
       targetCamX = camShakeX;
-      targetCamY = (fallSubPhase === "drop" ? 0.35 : 0.15) + camShakeY;
-      targetCamZ = fallSubPhase === "drop" ? (isMobile ? 5.8 : 4.65) : (isMobile ? 7.2 : 5.8);
+      targetCamY = (fallSubPhase === "drop" ? 0.22 : (isPortrait ? 0.35 : 0.15)) + camShakeY;
+      targetCamZ = fallSubPhase === "drop" ? (isPortrait ? 6.2 : (isMobile ? 5.8 : 4.65)) : (isPortrait ? 7.6 : (isMobile ? 7.2 : 5.8));
       lookX = 0;
-      lookY = fallSubPhase === "drop" ? 0.22 : -0.15;
+      lookY = fallSubPhase === "drop" ? 0.12 : (isPortrait ? 0.15 : -0.15);
     }
 
     camera.position.lerp(new THREE.Vector3(targetCamX, targetCamY, targetCamZ), chatPerchActive ? 0.3 : damp);
@@ -1797,7 +1888,6 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
           chatHopActive = false;
         }
       } else {
-        // Seated solidly on top of chat box / icon; follows dragging 1:1 immediately
         const followRate = window.SX_CHAT_DRAGGING ? 0.92 : 0.38;
         charPivot.position.lerp(new THREE.Vector3(landX, landY, landZ), followRate);
         charPivot.scale.setScalar(THREE.MathUtils.lerp(charPivot.scale.x, targetCharScale, 0.22));
@@ -1809,33 +1899,47 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
     } else {
       if (cutsceneMode === "fall") {
         cx = 0;
-        cy = (fallSubPhase === "drop" ? -0.68 : -1.05) + fallYOffset;
+        cy = (fallSubPhase === "drop" ? (isPortrait ? -0.35 : -0.68) : stageFloorY) + fallYOffset;
         cz = 0.55;
         cyaw = fallSubPhase === "drop" ? Math.sin(elapsed * 1.8) * 0.22 : 0.0;
+        if (isPortrait) targetCharScale = 0.74;
       } else if (cutsceneMode === "intro" || p < 0.09) {
         cx = seatX; cy = seatY; cz = seatZ;
         cyaw = seatMetrics.yaw + pointer.x * 0.12;
       } else if (p < 0.18) {
         const t = (p - 0.09) / 0.09;
         const e = t * t * (3 - 2 * t);
-        cx = THREE.MathUtils.lerp(seatX, isMobile ? -0.45 : -2.1, e);
-        cy = THREE.MathUtils.lerp(seatY, -1.05, e);
+        cx = THREE.MathUtils.lerp(seatX, isPortrait ? -0.82 : (isMobile ? -0.45 : -2.1), e);
+        cy = THREE.MathUtils.lerp(seatY, stageFloorY, e);
         cz = THREE.MathUtils.lerp(seatZ, 0.45, e);
         cyaw = THREE.MathUtils.lerp(seatMetrics.yaw, 0.45, e);
       } else if (p < 0.34) {
-        cx = isMobile ? -0.68 : -2.55; cy = -1.05; cz = 0.58;
-        cyaw = 0.52 + pointer.x * 0.1;
+        cx = isPortrait ? -0.82 : (isMobile ? -0.68 : -2.55);
+        cy = stageFloorY;
+        cz = isPortrait ? 0.48 : 0.58;
+        cyaw = 0.50 + pointer.x * 0.1;
+        if (isPortrait) targetCharScale = 0.62;
       } else if (p < 0.65) {
-        cx = isMobile ? -0.82 : -2.35; cy = isMobile ? -0.88 : -1.05; cz = 0.55;
-        cyaw = 0.55 + pointer.x * 0.1;
+        cx = isPortrait ? -0.80 : (isMobile ? -0.82 : -2.35);
+        cy = isPortrait ? stageFloorY : (isMobile ? -0.88 : -1.05);
+        cz = isPortrait ? 0.48 : 0.55;
+        cyaw = 0.52 + pointer.x * 0.1;
+        if (isPortrait) targetCharScale = 0.62;
       } else if (p < 0.79) {
-        cx = isMobile ? -0.78 : -2.55; cy = -1.05; cz = 0.6;
-        cyaw = 0.42 + pointer.x * 0.12;
+        cx = isPortrait ? 0.0 : (isMobile ? -0.78 : -2.55);
+        cy = isPortrait ? (stageFloorY + 0.08) : -1.05;
+        cz = 0.56;
+        cyaw = isPortrait ? (0.08 + pointer.x * 0.1) : (0.42 + pointer.x * 0.12);
+        if (isPortrait) targetCharScale = 0.68;
       } else if (p < 0.87) {
-        cx = 0; cy = -1.05; cz = 0.45; cyaw = 0;
+        cx = 0; cy = stageFloorY; cz = 0.45; cyaw = 0;
+        if (isPortrait) targetCharScale = 0.68;
       } else {
-        cx = isMobile ? -0.85 : -2.75; cy = -1.05; cz = 0.55;
-        cyaw = 0.48 + pointer.x * 0.12;
+        cx = isPortrait ? 0.0 : (isMobile ? -0.85 : -2.75);
+        cy = isPortrait ? (stageFloorY + 0.10) : -1.05;
+        cz = 0.55;
+        cyaw = isPortrait ? (0.08 + pointer.x * 0.1) : (0.48 + pointer.x * 0.12);
+        if (isPortrait) targetCharScale = 0.64;
       }
 
       charPivot.position.lerp(new THREE.Vector3(cx, cy, cz), (p < 0.09 || cutsceneMode === "fall") ? 0.32 : damp * 1.15);
@@ -1844,40 +1948,55 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
       charPivot.scale.setScalar(THREE.MathUtils.lerp(charPivot.scale.x, targetCharScale, 0.18));
     }
 
-    // --- STAGE PROPS (Cleanly hidden during fall & chat perch so canvas stays pure alpha) ---
+    // --- STAGE PROPS (Framed in Upper Stage on Portrait Phones) ---
     const wBoard = (cutsceneMode === "none" && !chatPerchActive) ? band(p, 0.15, 0.21, 0.31, 0.37) : 0;
     boardGroup.visible = wBoard > 0.01;
     if (boardGroup.visible) {
-      boardGroup.position.set(isMobile ? 0.34 : -0.92, isMobile ? 0.76 : 0.16, 0.28);
-      boardGroup.scale.setScalar((isMobile ? 0.58 : 0.96) * (0.45 + 0.55 * wBoard));
-      boardGroup.rotation.y = -0.14 + pointer.x * 0.09;
+      if (isPortrait) {
+        boardGroup.position.set(0.46, stageFloorY + 0.86, 0.16);
+        boardGroup.scale.setScalar(0.46 * (0.45 + 0.55 * wBoard));
+        boardGroup.rotation.y = -0.10 + pointer.x * 0.06;
+      } else {
+        boardGroup.position.set(isMobile ? 0.34 : -0.92, isMobile ? 0.76 : 0.16, 0.28);
+        boardGroup.scale.setScalar((isMobile ? 0.58 : 0.96) * (0.45 + 0.55 * wBoard));
+        boardGroup.rotation.y = -0.14 + pointer.x * 0.09;
+      }
     }
 
     const wPhone = (cutsceneMode === "none" && !chatPerchActive) ? band(p, 0.33, 0.39, 0.61, 0.67) : 0;
     devicePivot.visible = wPhone > 0.01;
     if (devicePivot.visible) {
-      devicePivot.position.set(
-        (isMobile ? 0.52 : -0.82) + pointer.x * 0.1,
-        (isMobile ? 0.55 : 0.12) + Math.sin(elapsed * 1.2) * 0.06,
-        0.65
-      );
-      devicePivot.scale.setScalar((isMobile ? 0.66 : 0.98) * (0.45 + 0.55 * wPhone));
-      devicePivot.rotation.y = -0.26 + pointer.x * 0.18;
-      devicePivot.rotation.x = -0.04 - pointer.y * 0.1;
+      if (isPortrait) {
+        devicePivot.position.set(0.50, stageFloorY + 0.88 + Math.sin(elapsed * 1.2) * 0.04, 0.52);
+        devicePivot.scale.setScalar(0.56 * (0.45 + 0.55 * wPhone));
+        devicePivot.rotation.y = -0.20 + pointer.x * 0.12;
+        devicePivot.rotation.x = -0.04;
+      } else {
+        devicePivot.position.set(
+          (isMobile ? 0.52 : -0.82) + pointer.x * 0.1,
+          (isMobile ? 0.55 : 0.12) + Math.sin(elapsed * 1.2) * 0.06,
+          0.65
+        );
+        devicePivot.scale.setScalar((isMobile ? 0.66 : 0.98) * (0.45 + 0.55 * wPhone));
+        devicePivot.rotation.y = -0.26 + pointer.x * 0.18;
+        devicePivot.rotation.x = -0.04 - pointer.y * 0.1;
+      }
     }
 
     const hideStage = (cutsceneMode === "fall" && fallSubPhase === "drop") || chatPerchActive;
     const wFloor = hideStage ? 0 : band(p, 0.1, 0.18, 1.08, 1.2);
-    gridHelper.material.opacity = wFloor * 0.3;
-    runwayMat.opacity = wFloor * 0.7;
-    railGlowMat.opacity = wFloor * 0.85;
+    gridHelper.material.opacity = wFloor * 0.24;
+    runwayMat.opacity = wFloor * 0.72;
+    railGlowMat.opacity = wFloor * 0.45;
+    floorGroup.position.y = THREE.MathUtils.lerp(floorGroup.position.y, stageFloorY, damp);
     floorGroup.position.z = ((elapsed * (p >= 0.14 && p < 0.22 ? 1.65 : 0.24)) % 0.76);
+    shockRing.position.y = floorGroup.position.y + 0.03;
 
     eclipseGroup.visible = !hideStage;
     eclipseMat.uniforms.uTime.value = elapsed;
     eclipseGroup.position.set(
-      Math.sin(p * Math.PI * 2.0) * (isMobile ? 0.55 : 1.45) + pointer.x * 0.2,
-      THREE.MathUtils.lerp(-4.6, -2.1, Math.sin(p * Math.PI)),
+      Math.sin(p * Math.PI * 2.0) * (isPortrait ? 0.35 : (isMobile ? 0.55 : 1.45)) + pointer.x * 0.2,
+      THREE.MathUtils.lerp(isPortrait ? -3.8 : -4.6, isPortrait ? -1.1 : -2.1, Math.sin(p * Math.PI)),
       -5.8
     );
 
